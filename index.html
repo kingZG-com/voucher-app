@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Voucher Eksklusif SCLabs untuk MA Maftahul Falah</title>
+  <meta name="description" content="Voucher 100% Gratis Pembuatan 1 Aplikasi + Bonus Domain dari SCLabs untuk MA Maftahul Falah.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script defer src="portrait-data.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <canvas id="confetti-canvas" class="confetti-canvas" aria-hidden="true"></canvas>
+
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="ambient-orb ambient-orb--gold"></div>
+    <div class="ambient-orb ambient-orb--emerald"></div>
+    <div class="ambient-grid"></div>
+  </div>
+  <main class="stage" id="main-stage">
+    <h1 class="visually-hidden">Voucher Resmi SCLabs 100% Gratis Pembuatan 1 Aplikasi dan Bonus Domain untuk MA Maftahul Falah</h1>
+
+    <!-- STAGE 1: INTERACTIVE ENVELOPE -->
+    <section class="envelope-stage" id="envelope-stage" aria-labelledby="envelope-heading">
+      <div class="stage-intro">
+        <p class="eyebrow">Bingkisan Digital Kehormatan</p>
+        <h2 id="envelope-heading" class="intro-title">Ada sebuah apresiasi khusus untuk <span class="text-gold">MA Maftahul Falah</span></h2>
+        <p class="intro-subtitle">Ketuk segel emas di bawah ini untuk membuka amplop dan melihat voucher eksklusif Anda.</p>
+      </div>
+
+      <div class="envelope-wrapper" id="envelope-wrapper">
+        <div class="envelope-shadow" aria-hidden="true"></div>
+
+        <div class="envelope" id="envelope" data-state="closed">
+          <!-- Back interior of envelope -->
+          <div class="envelope-back" aria-hidden="true"></div>
+
+          <!-- Sliding Voucher Preview inside envelope -->
+          <div class="envelope-card-peek" aria-hidden="true">
+            <div class="peek-border">
+              <span class="peek-tag">OFFICIAL GIFT VOUCHER</span>
+              <strong class="peek-title">100% GRATIS</strong>
+              <span class="peek-sub">1 Aplikasi + Bonus Domain</span>
+              <span class="peek-target">Untuk: MA Maftahul Falah</span>
+            </div>
+          </div>
+
+          <!-- Envelope front pockets -->
+          <div class="envelope-pocket-left" aria-hidden="true"></div>
+          <div class="envelope-pocket-right" aria-hidden="true"></div>
+          <div class="envelope-pocket-bottom" aria-hidden="true">
+            <div class="envelope-address">
+              <span class="addr-label">Kepada Yth.</span>
+              <strong class="addr-recipient">MA Maftahul Falah</strong>
+              <span class="addr-from">Dari: Achmad Shofi Zakaria &mdash; Chief Executive Officer of SCLabs</span>
+            </div>
+          </div>
+
+          <!-- Top Flap -->
+          <div class="envelope-flap" aria-hidden="true">
+            <div class="flap-inner"></div>
+          </div>
+
+          <!-- Interactive Wax Seal Button -->
+          <button
+            type="button"
+            id="open-envelope-btn"
+            class="wax-seal-btn"
+            aria-controls="voucher-stage"
+            aria-expanded="false"
+            aria-label="Buka amplop hadiah untuk melihat voucher MA Maftahul Falah"
+          >
+            <span class="wax-seal-ring" aria-hidden="true"></span>
+            <span class="wax-seal-core" aria-hidden="true">
+              <span class="seal-monogram">SC</span>
+              <span class="seal-cta">BUKA</span>
+            </span>
+          </button>
+        </div>
+      </div>
+
+      <p class="envelope-hint">
+        <button type="button" id="open-envelope-text-btn" class="text-trigger-btn">
+          Klik untuk membuka amplop &rarr;
+        </button>
+      </p>
+    </section>
+
+    <!-- STAGE 2: REVEALED VOUCHER -->
+    <section class="voucher-stage" id="voucher-stage" aria-labelledby="voucher-title" hidden>
+      <div class="voucher-toolbar">
+        <button type="button" id="replay-envelope-btn" class="ghost-btn">
+          &larr; Lipat Kembali ke Amplop
+        </button>
+        <div class="toolbar-right">
+          <button type="button" id="download-pdf-btn" class="primary-btn">
+            Download PDF
+          </button>
+        </div>
+      </div>
+
+      <article class="voucher-card" id="voucher-card">
+        <div class="voucher-foil" aria-hidden="true"></div>
+        <div class="voucher-frame">
+          <!-- Voucher Header -->
+          <header class="voucher-header">
+            <div class="voucher-brand">
+              <div class="brand-emblem" aria-hidden="true">SC</div>
+              <div>
+                <p class="brand-name">SCLabs</p>
+                <p class="brand-tagline">Software &amp; Digital Innovation Partner</p>
+              </div>
+            </div>
+          </header>
+
+          <!-- Main Offer -->
+          <div class="voucher-hero">
+            <p class="recipient-kicker">Diberikan Secara Resmi &amp; Terhormat Kepada:</p>
+            <h2 id="voucher-title" class="recipient-name">MA Maftahul Falah</h2>
+
+            <div class="offer-banner">
+              <div class="offer-percent">
+                <span class="percent-num">100%</span>
+                <span class="percent-label">GRATIS</span>
+              </div>
+              <div class="offer-details">
+                <h3 class="offer-headline">Pembuatan 1 Aplikasi Kustom Sekolah + Bonus Domain</h3>
+                <p class="offer-condition">
+                  Bebas biaya perancangan dan pengembangan aplikasi sepenuhnya.
+                  <strong>Pihak sekolah hanya menanggung biaya server operasional.</strong>
+                </p>
+              </div>
+            </div>
+
+            <blockquote class="voucher-message">
+              &ldquo;Pendidikan yang unggul layak ditopang oleh teknologi yang berdaya guna. Sebagai wujud komitmen kami dalam mendorong transformasi digital madrasah, SCLabs mempersembahkan voucher pembuatan satu aplikasi sekolah secara cuma-cuma beserta bonus domain resmi&mdash;agar <strong>MA Maftahul Falah</strong> semakin siap menghadirkan layanan akademik yang modern, efisien, dan membanggakan.&rdquo;
+            </blockquote>
+          </div>
+
+          <!-- Included Benefits -->
+          <div class="benefits-section">
+            <h4 class="section-label">Cakupan Fasilitas Voucher</h4>
+            <ul class="benefits-grid">
+              <li class="benefit-item">
+                <span class="benefit-icon" aria-hidden="true">&#10022;</span>
+                <div>
+                  <strong>1 Aplikasi Sekolah Kustom</strong>
+                  <p>Dibangun sesuai kebutuhan MA Maftahul Falah (PPDB, portal akademik, sistem informasi, atau aplikasi layanan sekolah).</p>
+                </div>
+              </li>
+              <li class="benefit-item">
+                <span class="benefit-icon" aria-hidden="true">&#10022;</span>
+                <div>
+                  <strong>Bonus Domain Resmi</strong>
+                  <p>Gratis pendaftaran nama domain pilihan sekolah untuk tahun pertama agar langsung siap diakses publik.</p>
+                </div>
+              </li>
+              <li class="benefit-item">
+                <span class="benefit-icon" aria-hidden="true">&#10022;</span>
+                <div>
+                  <strong>Konsultasi &amp; Pendampingan</strong>
+                  <p>Sesi diskusi kebutuhan, desain antarmuka modern, hingga pelatihan singkat pengelola dari tim SCLabs.</p>
+                </div>
+              </li>
+              <li class="benefit-item benefit-item--note">
+                <span class="benefit-icon" aria-hidden="true">&#9432;</span>
+                <div>
+                  <strong>Ketentuan Biaya Server</strong>
+                  <p>Biaya pembuatan aplikasi &amp; domain ditanggung 100% oleh SCLabs. Sekolah hanya menanggung biaya sewa server.</p>
+                </div>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Signature & Portrait Footer -->
+          <footer class="voucher-footer">
+            <div class="executive-profile">
+              <div class="portrait-frame">
+                <img
+                  src="NGGANTENG.jpeg"
+                  alt="Achmad Shofi Zakaria, Chief Executive Officer of SCLabs"
+                  width="96"
+                  height="120"
+                  loading="eager"
+                >
+              </div>
+              <div class="executive-info">
+                <p class="signed-label">Disahkan &amp; Ditandatangani Oleh,</p>
+                <p class="executive-name">Achmad Shofi Zakaria</p>
+                <p class="executive-role">Chief Executive Officer of SCLabs</p>
+              </div>
+            </div>
+
+            <div class="signature-seal">
+              <svg class="signature-svg" viewBox="0 0 280 96" role="img" aria-label="Tanda tangan digital Achmad Shofi Zakaria">
+                <defs>
+                  <linearGradient id="ink-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#062b1d"/>
+                    <stop offset="60%" stop-color="#0d593d"/>
+                    <stop offset="100%" stop-color="#11734f"/>
+                  </linearGradient>
+                </defs>
+                <!-- Sweeping Capital A & Shofi Flourish -->
+                <path
+                  class="sig-stroke sig-stroke--1"
+                  d="M22 72 C28 42, 46 14, 62 14 C72 14, 64 48, 52 70 M28 54 C48 44, 72 40, 88 38 C98 37, 94 54, 84 58 C78 60, 88 44, 102 42 C110 41, 108 56, 118 54 C126 52, 134 36, 142 36 C148 36, 140 58, 136 68 C134 74, 144 48, 156 44 C164 42, 162 56, 170 54 C178 52, 184 42, 190 44 C194 45, 192 54, 198 52"
+                  fill="none"
+                  stroke="url(#ink-grad)"
+                  stroke-width="2.6"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+                <!-- Zakaria Z-loop & Tail -->
+                <path
+                  class="sig-stroke sig-stroke--2"
+                  d="M204 34 C220 30, 238 28, 242 32 C245 35, 212 58, 206 64 C202 68, 224 58, 244 54 C256 52, 264 48, 268 44"
+                  fill="none"
+                  stroke="url(#ink-grad)"
+                  stroke-width="2.4"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+                <!-- Accent dot & Confident Executive Underline -->
+                <circle class="sig-dot" cx="188" cy="31" r="2.1" fill="#0d593d"/>
+                <path
+                  class="sig-stroke sig-stroke--3"
+                  d="M36 80 C95 69, 178 66, 254 70"
+                  fill="none"
+                  stroke="#b8841c"
+                  stroke-width="1.6"
+                  stroke-linecap="round"
+                />
+              </svg>
+              <span class="seal-stamp">CEO SCLABS</span>
+            </div>
+          </footer>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <!-- Live region for copy & state announcements -->
+  <div id="live-announcer" class="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+</body>
+</html>
